@@ -1,0 +1,25 @@
+[project]
+name = "scrapping-offres"
+version = "0.1.0"
+description = "dedié pour la collecte de donnees via les differentes source de collecte de donnees"
+authors = [
+    {name = "irchdefluviaire",email = "irch@kmer-ai.org"}
+]
+requires-python = ">=3.11"
+dependencies = [
+    "requests (>=2.33.0,<3.0.0)",
+    "bs4 (>=0.0.2,<0.0.3)",
+    "pandas (>=3.0.1,<4.0.0)",
+    "tqdm (>=4.67.3,<5.0.0)",
+    "selenium (>=4.41.0,<5.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "ipykernel (>=7.2.0,<8.0.0)"
+]

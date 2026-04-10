@@ -1,0 +1,340 @@
+CREATE CONSTRAINT `conceptUri_DigitalCompetenceSkill_key` IF NOT EXISTS
+FOR (n: `DigitalCompetenceSkill`)
+REQUIRE (n.`conceptUri`) IS NODE KEY;
+
+
+UNWIND $nodeRecords AS nodeRecord
+WITH *
+WHERE NOT nodeRecord.`conceptUri` IN $idsToSkip AND NOT nodeRecord.`conceptUri` IS NULL
+MERGE (n: `DigitalCompetenceSkill` { `conceptUri`: nodeRecord.`conceptUri` })
+SET n.`conceptType` = nodeRecord.`conceptType`
+SET n.`preferredLabel` = nodeRecord.`preferredLabel`
+SET n.`status` = nodeRecord.`status`
+SET n.`skillType` = nodeRecord.`skillType`
+SET n.`reuseLevel` = nodeRecord.`reuseLevel`
+SET n.`altLabel` = nodeRecord.`altLabels`
+SET n.`description` = nodeRecord.`description`
+SET n.`broaderConceptPt` = nodeRecord.`broaderConceptPT`;
+
+CREATE CONSTRAINT `conceptUri_DigitalSkill_key` IF NOT EXISTS
+FOR (n: `DigitalSkill`)
+REQUIRE (n.`conceptUri`) IS NODE KEY;
+
+UNWIND $nodeRecords AS nodeRecord
+WITH *
+WHERE NOT nodeRecord.`conceptUri` IN $idsToSkip AND NOT nodeRecord.`conceptUri` IS NULL
+MERGE (n: `DigitalSkill` { `conceptUri`: nodeRecord.`conceptUri` })
+SET n.`conceptType` = nodeRecord.`conceptType`
+SET n.`preferredLabel` = nodeRecord.`preferredLabel`
+SET n.`status` = nodeRecord.`status`
+SET n.`skillType` = nodeRecord.`skillType`
+SET n.`reuseLevel` = nodeRecord.`reuseLevel`
+SET n.`altLabel` = nodeRecord.`altLabels`
+SET n.`description` = nodeRecord.`description`
+SET n.`broaderConceptPt` = nodeRecord.`broaderConceptPT`;
+
+
+
+CREATE CONSTRAINT `conceptUri_GreenShareOccupation_key` IF NOT EXISTS
+FOR (n: `GreenShareOccupation`)
+REQUIRE (n.`conceptUri`) IS NODE KEY;
+
+
+
+UNWIND $nodeRecords AS nodeRecord
+WITH *
+WHERE NOT nodeRecord.`conceptUri` IN $idsToSkip AND NOT nodeRecord.`conceptUri` IS NULL
+MERGE (n: `GreenShareOccupation` { `conceptUri`: nodeRecord.`conceptUri` })
+SET n.`conceptType` = nodeRecord.`conceptType`
+SET n.`code` = nodeRecord.`code`
+SET n.`preferredLabel` = nodeRecord.`preferredLabel`
+SET n.`greenShare` = toFloat(trim(nodeRecord.`greenShare`));
+
+
+CREATE CONSTRAINT `conceptUri_GreenSkill_key` IF NOT EXISTS
+FOR (n: `GreenSkill`)
+REQUIRE (n.`conceptUri`) IS NODE KEY;
+
+
+UNWIND $nodeRecords AS nodeRecord
+WITH *
+WHERE NOT nodeRecord.`conceptUri` IN $idsToSkip AND NOT nodeRecord.`conceptUri` IS NULL
+MERGE (n: `GreenSkill` { `conceptUri`: nodeRecord.`conceptUri` })
+SET n.`conceptType` = nodeRecord.`conceptType`
+SET n.`preferredLabel` = nodeRecord.`preferredLabel`
+SET n.`status` = nodeRecord.`status`
+SET n.`skillType` = nodeRecord.`skillType`
+SET n.`reuseLevel` = nodeRecord.`reuseLevel`
+SET n.`altLabel` = nodeRecord.`altLabels`
+SET n.`description` = nodeRecord.`description`
+SET n.`broaderConceptPt` = nodeRecord.`broaderConceptPT`;
+
+
+CREATE CONSTRAINT `code_IscoGroup_key` IF NOT EXISTS
+FOR (n: `IscoGroup`)
+REQUIRE (n.`code`) IS NODE KEY;
+
+UNWIND $nodeRecords AS nodeRecord
+WITH *
+WHERE NOT nodeRecord.`code` IN $idsToSkip AND NOT toInteger(trim(nodeRecord.`code`)) IS NULL
+MERGE (n: `IscoGroup` { `code`: toInteger(trim(nodeRecord.`code`)) })
+SET n.`conceptType` = nodeRecord.`conceptType`
+SET n.`conceptUri` = nodeRecord.`conceptUri`
+SET n.`preferredLabel` = nodeRecord.`preferredLabel`
+SET n.`status` = nodeRecord.`status`
+SET n.`altLabel` = nodeRecord.`altLabels`
+SET n.`inScheme` = nodeRecord.`inScheme`
+SET n.`description` = nodeRecord.`description`;
+
+CREATE CONSTRAINT `conceptUri_LanguageSkill_key` IF NOT EXISTS
+FOR (n: `LanguageSkill`)
+REQUIRE (n.`conceptUri`) IS NODE KEY;
+
+UNWIND $nodeRecords AS nodeRecord
+WITH *
+WHERE NOT nodeRecord.`conceptUri` IN $idsToSkip AND NOT nodeRecord.`conceptUri` IS NULL
+MERGE (n: `LanguageSkill` { `conceptUri`: nodeRecord.`conceptUri` })
+SET n.`conceptType` = nodeRecord.`conceptType`
+SET n.`skillType` = nodeRecord.`skillType`
+SET n.`reuseLevel` = nodeRecord.`reuseLevel`
+SET n.`preferredLabel` = nodeRecord.`preferredLabel`
+SET n.`status` = nodeRecord.`status`
+SET n.`altLabel` = nodeRecord.`altLabels`
+SET n.`description` = nodeRecord.`description`
+SET n.`broaderConceptPt` = nodeRecord.`broaderConceptPT`;
+
+
+CREATE CONSTRAINT `conceptUri_Occupation_key` IF NOT EXISTS
+FOR (n: `Occupation`)
+REQUIRE (n.`conceptUri`) IS NODE KEY;
+
+UNWIND $nodeRecords AS nodeRecord
+WITH *
+WHERE NOT nodeRecord.`conceptUri` IN $idsToSkip AND NOT nodeRecord.`conceptUri` IS NULL
+MERGE (n: `Occupation` { `conceptUri`: nodeRecord.`conceptUri` })
+SET n.`conceptType` = nodeRecord.`conceptType`
+SET n.`preferredLabel` = nodeRecord.`preferredLabel`
+SET n.`altLabel` = nodeRecord.`altLabels`
+SET n.`hiddenLabel` = nodeRecord.`hiddenLabels`
+SET n.`status` = nodeRecord.`status`
+SET n.`modifiedDate` = datetime(nodeRecord.`modifiedDate`)
+SET n.`regulatedProfessionNote` = nodeRecord.`regulatedProfessionNote`
+SET n.`scopeNote` = nodeRecord.`scopeNote`
+SET n.`definition` = nodeRecord.`definition`
+SET n.`inScheme` = nodeRecord.`inScheme`
+SET n.`description` = nodeRecord.`description`
+SET n.`code` = nodeRecord.`code`
+SET n.`naceCode` = nodeRecord.`naceCode`;
+
+
+CREATE CONSTRAINT `conceptUri_ResearchOccupation_key` IF NOT EXISTS
+FOR (n: `ResearchOccupation`)
+REQUIRE (n.`conceptUri`) IS NODE KEY;
+
+UNWIND $nodeRecords AS nodeRecord
+WITH *
+WHERE NOT nodeRecord.`conceptUri` IN $idsToSkip AND NOT nodeRecord.`conceptUri` IS NULL
+MERGE (n: `ResearchOccupation` { `conceptUri`: nodeRecord.`conceptUri` })
+SET n.`conceptType` = nodeRecord.`conceptType`
+SET n.`preferredLabel` = nodeRecord.`preferredLabel`
+SET n.`status` = nodeRecord.`status`
+SET n.`altLabel` = nodeRecord.`altLabels`
+SET n.`description` = nodeRecord.`description`
+SET n.`broaderConceptPt` = nodeRecord.`broaderConceptPT`;
+
+
+
+CREATE CONSTRAINT `conceptUri_ResearchSkill_key` IF NOT EXISTS
+FOR (n: `ResearchSkill`)
+REQUIRE (n.`conceptUri`) IS NODE KEY;
+
+
+UNWIND $nodeRecords AS nodeRecord
+WITH *
+WHERE NOT nodeRecord.`conceptUri` IN $idsToSkip AND NOT nodeRecord.`conceptUri` IS NULL
+MERGE (n: `ResearchSkill` { `conceptUri`: nodeRecord.`conceptUri` })
+SET n.`conceptType` = nodeRecord.`conceptType`
+SET n.`preferredLabel` = nodeRecord.`preferredLabel`
+SET n.`status` = nodeRecord.`status`
+SET n.`skillType` = nodeRecord.`skillType`
+SET n.`reuseLevel` = nodeRecord.`reuseLevel`
+SET n.`altLabel` = nodeRecord.`altLabels`
+SET n.`description` = nodeRecord.`description`
+SET n.`broaderConceptPt` = nodeRecord.`broaderConceptPT`;
+
+CREATE CONSTRAINT `conceptUri_SkillGroup_key` IF NOT EXISTS
+FOR (n: `SkillGroup`)
+REQUIRE (n.`conceptUri`) IS NODE KEY;
+
+UNWIND $nodeRecords AS nodeRecord
+WITH *
+WHERE NOT nodeRecord.`conceptUri` IN $idsToSkip AND NOT nodeRecord.`conceptUri` IS NULL
+MERGE (n: `SkillGroup` { `conceptUri`: nodeRecord.`conceptUri` })
+SET n.`conceptType` = nodeRecord.`conceptType`
+SET n.`preferredLabel` = nodeRecord.`preferredLabel`
+SET n.`altLabel` = nodeRecord.`altLabels`
+SET n.`hiddenLabel` = nodeRecord.`hiddenLabels`
+SET n.`status` = nodeRecord.`status`
+SET n.`modifiedDate` = datetime(nodeRecord.`modifiedDate`)
+SET n.`scopeNote` = nodeRecord.`scopeNote`
+SET n.`inScheme` = nodeRecord.`inScheme`
+SET n.`description` = nodeRecord.`description`
+SET n.`code` = toInteger(trim(nodeRecord.`code`));
+
+CREATE CONSTRAINT `conceptUri_Skill_key` IF NOT EXISTS
+FOR (n: `Skill`)
+REQUIRE (n.`conceptUri`) IS NODE KEY;
+
+UNWIND $nodeRecords AS nodeRecord
+WITH *
+WHERE NOT nodeRecord.`conceptUri` IN $idsToSkip AND NOT nodeRecord.`conceptUri` IS NULL
+MERGE (n: `Skill` { `conceptUri`: nodeRecord.`conceptUri` })
+SET n.`conceptType` = nodeRecord.`conceptType`
+SET n.`skillType` = nodeRecord.`skillType`
+SET n.`reuseLevel` = nodeRecord.`reuseLevel`
+SET n.`preferredLabel` = nodeRecord.`preferredLabel`
+SET n.`altLabel` = nodeRecord.`altLabels`
+SET n.`hiddenLabel` = nodeRecord.`hiddenLabels`
+SET n.`status` = nodeRecord.`status`
+SET n.`modifiedDate` = datetime(nodeRecord.`modifiedDate`)
+SET n.`scopeNote` = nodeRecord.`scopeNote`
+SET n.`definition` = nodeRecord.`definition`
+SET n.`inScheme` = nodeRecord.`inScheme`
+SET n.`description` = nodeRecord.`description`;
+
+CREATE CONSTRAINT `conceptUri_TransversalSkill_key` IF NOT EXISTS
+FOR (n: `TransversalSkill`)
+REQUIRE (n.`conceptUri`) IS NODE KEY;
+
+UNWIND $nodeRecords AS nodeRecord
+WITH *
+WHERE NOT nodeRecord.`conceptUri` IN $idsToSkip AND NOT nodeRecord.`conceptUri` IS NULL
+MERGE (n: `TransversalSkill` { `conceptUri`: nodeRecord.`conceptUri` })
+SET n.`conceptType` = nodeRecord.`conceptType`
+SET n.`skillType` = nodeRecord.`skillType`
+SET n.`reuseLevel` = nodeRecord.`reuseLevel`
+SET n.`preferredLabel` = nodeRecord.`preferredLabel`
+SET n.`status` = nodeRecord.`status`
+SET n.`altLabel` = nodeRecord.`altLabels`
+SET n.`description` = nodeRecord.`description`
+SET n.`broaderConceptPt` = nodeRecord.`broaderConceptPT`;
+
+
+UNWIND $relRecords AS relRecord
+MATCH (source: `Occupation` { `conceptUri`: relRecord.`conceptUri` })
+MATCH (target: `Occupation` { `conceptUri`: relRecord.`broaderUri` })
+MERGE (source)-[r: `OCCUPATIONS_FR.CSV`]->(target)
+SET r.`conceptType` = relRecord.`conceptType`
+SET r.`conceptLabel` = relRecord.`conceptLabel`
+SET r.`broaderType` = relRecord.`broaderType`
+SET r.`broaderLabel` = relRecord.`broaderLabel`;
+
+UNWIND $relRecords AS relRecord
+MATCH (source: `Skill` { `conceptUri`: relRecord.`conceptUri` })
+MATCH (target: `Skill` { `conceptUri`: relRecord.`broaderUri` })
+MERGE (source)-[r: `SKILLS_FR.CSV`]->(target)
+SET r.`conceptType` = relRecord.`conceptType`
+SET r.`conceptLabel` = relRecord.`conceptLabel`
+SET r.`broaderType` = relRecord.`broaderType`
+SET r.`broaderLabel` = relRecord.`broaderLabel`;
+
+UNWIND $relRecords AS relRecord
+MATCH (source: `DigitalCompetenceSkill` { `conceptUri`: relRecord.`conceptUri` })
+MATCH (target: `Skill` { `conceptUri`: relRecord.`broaderConceptUri` })
+MERGE (source)-[r: `SKILLS_FR.CSV`]->(target);
+
+UNWIND $relRecords AS relRecord
+MATCH (source: `DigitalSkill` { `conceptUri`: relRecord.`conceptUri` })
+MATCH (target: `Skill` { `conceptUri`: relRecord.`broaderConceptUri` })
+MERGE (source)-[r: `SKILLS_FR.CSV`]->(target);
+
+UNWIND $relRecords AS relRecord
+MATCH (source: `GreenShareOccupation` { `conceptUri`: relRecord.`conceptUri` })
+MATCH (target: `Occupation` { `conceptUri`: relRecord.`conceptUri` })
+MERGE (source)-[r: `OCCUPATIONS_FR.CSV`]->(target);
+
+UNWIND $relRecords AS relRecord
+MATCH (source: `GreenSkill` { `conceptUri`: relRecord.`conceptUri` })
+MATCH (target: `Skill` { `conceptUri`: relRecord.`broaderConceptUri` })
+MERGE (source)-[r: `SKILLS_FR.CSV`]->(target);
+
+UNWIND $relRecords AS relRecord
+MATCH (source: `LanguageSkill` { `conceptUri`: relRecord.`conceptUri` })
+MATCH (target: `Skill` { `conceptUri`: relRecord.`broaderConceptUri` })
+MERGE (source)-[r: `SKILLS_FR.CSV`]->(target);
+
+UNWIND $relRecords AS relRecord
+MATCH (source: `Occupation` { `conceptUri`: relRecord.`conceptUri` })
+MATCH (target: `IscoGroup` { `code`: toInteger(trim(relRecord.`iscoGroup`)) })
+MERGE (source)-[r: `ISCOGROUPS_FR.CSV`]->(target);
+
+UNWIND $relRecords AS relRecord
+MATCH (source: `ResearchOccupation` { `conceptUri`: relRecord.`conceptUri` })
+MATCH (target: `Occupation` { `conceptUri`: relRecord.`broaderConceptUri` })
+MERGE (source)-[r: `OCCUPATIONS_FR.CSV`]->(target);
+
+UNWIND $relRecords AS relRecord
+MATCH (source: `ResearchSkill` { `conceptUri`: relRecord.`conceptUri` })
+MATCH (target: `Skill` { `conceptUri`: relRecord.`broaderConceptUri` })
+MERGE (source)-[r: `SKILLS_FR.CSV`]->(target);
+
+UNWIND $relRecords AS relRecord
+MATCH (source: `TransversalSkill` { `conceptUri`: relRecord.`conceptUri` })
+MATCH (target: `Skill` { `conceptUri`: relRecord.`broaderConceptUri` })
+MERGE (source)-[r: `SKILLS_FR.CSV`]->(target);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
